@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{A4C05D14-21BB-4F1D-9D34-73F7F25C12AB}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <RootNamespace>AdoNetCachedWebApi</RootNamespace>
+    <AssemblyName>AdoNetCachedWebApi</AssemblyName>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <LangVersion>7.3</LangVersion>
+    <IISExpressSSLPort />
+    <IISExpressAnonymousAuthentication />
+    <IISExpressWindowsAuthentication />
+    <UseIISExpress>true</UseIISExpress>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Debug|AnyCPU'">
+    <DebugSymbols>true</DebugSymbols><DebugType>full</DebugType><Optimize>false</Optimize><OutputPath>bin\</OutputPath><DefineConstants>DEBUG;TRACE</DefineConstants>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Release|AnyCPU'">
+    <DebugType>pdbonly</DebugType><Optimize>true</Optimize><OutputPath>bin\</OutputPath><DefineConstants>TRACE</DefineConstants>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System" /><Reference Include="System.Core" /><Reference Include="System.Configuration" />
+    <Reference Include="System.Data" /><Reference Include="System.Net.Http" /><Reference Include="System.Web" />
+    <Reference Include="System.Web.Extensions" /><Reference Include="System.Web.Http" />
+    <Reference Include="System.Web.Http.WebHost" /><Reference Include="System.Runtime.Caching" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Global.asax.cs"><DependentUpon>Global.asax</DependentUpon></Compile>
+    <Compile Include="App_Start\WebApiConfig.cs" />
+    <Compile Include="Models\Product.cs" /><Compile Include="Models\OrderRequest.cs" />
+    <Compile Include="Data\ProductRepository.cs" />
+    <Compile Include="Controllers\ProductsController.cs" /><Compile Include="Controllers\OrdersController.cs" />
+    <Content Include="Global.asax" /><Content Include="Web.config" />
+    <Content Include="Database\Setup.sql" /><Content Include="README.md" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <Import Project="packages\Microsoft.AspNet.WebApi.Core.5.2.9\build\Microsoft.AspNet.WebApi.Core.targets" Condition="Exists('packages\Microsoft.AspNet.WebApi.Core.5.2.9\build\Microsoft.AspNet.WebApi.Core.targets')" />
+</Project>
